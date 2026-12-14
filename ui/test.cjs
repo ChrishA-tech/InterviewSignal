@@ -10,7 +10,7 @@ const { chromium } = require("playwright-core"),
     p.setDefaultTimeout(6000);
     const errs = [];
     p.on("pageerror", (e) => errs.push(e.message));
-    await p.goto("http://127.0.0.1:8010");
+    await p.goto(process.env.TEST_URL || "http://127.0.0.1:8010");
     const btn = (name) => p.getByRole("button", { name, exact: true });
     await btn("Flagged 1").waitFor();
     await p.evaluate(() => document.fonts.ready);

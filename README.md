@@ -70,3 +70,11 @@ Single-user local prototype. Keep it on loopback with one worker. The process ke
 | 503 or 504 during analysis | Check the Ollama model and port, shorten input or switch explicitly to rules. |
 | No findings | Verify the speaker and review the full transcript. The tool can miss evidence. |
 | Missing interface | Run npm ci and npm run build before starting the server. |
+
+## Continuous integration and delivery
+
+[GitHub Actions runs](https://github.com/ChrishA-tech/InterviewSignal/actions/workflows/ci.yml) test pull requests targeting main, pushes to main and manual runs. The workflow builds React, runs the Python tests, reproduces the 50-case rules report and tests the packaged application in Chrome. Model inference and live network imports are excluded so these checks need no API keys or Ollama.
+
+After a successful push or manual run on main, download the InterviewSignal artifact from the run page within seven days. Extract it and follow START.txt. The package runs locally with Python. It contains the prebuilt UI and both evaluation summaries. The workflow does not publish an internet-facing interview service.
+
+To reproduce locally, install the dependencies and pytest as described above, then run `bash scripts/verify.sh`. It uses port 18010 and prints the verified bundle path.
