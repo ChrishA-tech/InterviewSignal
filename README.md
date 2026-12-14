@@ -4,6 +4,8 @@ Review interview notes against the speaker's own words. Paste a labelled transcr
 
 [50-case evaluation](reports/analysis.md) · [Live import check](reports/live.json) · [React interface](ui/main.jsx) · [FastAPI](app.py)
 
+[Phone layout](reports/mobile.png) · [Evaluation dashboard](reports/evaluation.png)
+
 ![Synthetic transcript with linked evidence and review decisions](reports/workspace.png)
 
 ## Run locally
@@ -19,7 +21,7 @@ npm run build
 python -m uvicorn app:app --host 127.0.0.1 --port 8010 --no-access-log
 ```
 
-Open http://127.0.0.1:8010. Start with the synthetic example. Select **Line 2** to highlight the corresponding words. Use **New interview** to paste a transcript like this one.
+Open http://127.0.0.1:8010. Start with the synthetic example. Select any topic count to filter the scorecard, then choose All to reset it. On phones, switch between Transcript and Scorecard using the two tabs. Select **Line 2** to highlight the corresponding words. Use **New interview** to paste a transcript like this one.
 
 ```text
 Host: What did you change?

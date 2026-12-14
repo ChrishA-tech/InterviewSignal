@@ -2,10 +2,12 @@
   "name": "interview-signal",
   "private": true,
   "scripts": {
-    "build": "esbuild ui/main.jsx --bundle --minify --outdir=dist && cp ui/index.html dist/",
+    "build": "esbuild ui/main.jsx --bundle --loader:.woff2=file --minify --outdir=dist && cp ui/index.html dist/",
     "test": "node ui/test.cjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
     "esbuild": "^0.28.2",
     "lucide-react": "^1.91.0",
     "react": "^19.3.1",

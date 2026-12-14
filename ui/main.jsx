@@ -2,6 +2,11 @@ import React, { useState as state, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   AudioLines,
+  Layers,
+  ScanSearch,
+  Users,
+  TrendingUp,
+  LockKeyhole,
   Plus,
   FileText,
   ClipboardCheck,
@@ -74,7 +79,43 @@ function Modal({ title, close, children }) {
     </dialog>
   );
 }
+const icons = [Layers, ScanSearch, Users, TrendingUp];
+function Signal() {
+  return (
+    <svg
+      className="signal"
+      aria-hidden="true"
+      viewBox="0 0 560 170"
+      preserveAspectRatio="none"
+    >
+      {Array.from({ length: 32 }, (_, i) => (
+        <path
+          key={i}
+          d={`M 0 ${96 + i * 1.6} C 108 ${138 - i * 4} 135 ${-75 + i * 7} 232 ${89 + i * 1.6} S 378 ${-70 + i * 5} 450 ${62 + i * 2} S 516 ${175 - i * 3} 560 ${121 - i * 2}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth=".95"
+        />
+      ))}
+    </svg>
+  );
+}
+function Metric({ title, hits, total }) {
+  const pct = total ? Math.round((100 * hits) / total) : 0;
+  return (
+    <div className="metric">
+      <div className="row">
+        {title}
+        <b>
+          {hits}/{total} · {pct}%
+        </b>
+      </div>
+      <progress value={hits} max={total || 1} />
+    </div>
+  );
+}
 function App() {
+  const [pane, setPane] = state("score");
   const [spec, setSpec] = state(demo),
     [input, setInput] = state(demo),
     [draft, setDraft] = state(),
@@ -123,6 +164,7 @@ function App() {
       setSpec(s);
       setSource(src);
       setDraft(r);
+      setPane("score");
       decide({});
       approve(null);
       focusOn("");
@@ -141,6 +183,7 @@ function App() {
   }
   function jump(x) {
     search("");
+    setPane("source");
     focusOn(x.id);
     setTimeout(
       () =>
@@ -189,6 +232,10 @@ function App() {
             </span>
             InterviewSignal
           </strong>
+          <span className="local">
+            <LockKeyhole />
+            Local workspace
+          </span>
           <button
             onClick={() =>
               action(async () => {
@@ -213,6 +260,7 @@ function App() {
       </header>
       <main>
         <div className="row intro">
+          <Signal />
           <div>
             <small>
               {source
@@ -223,26 +271,36 @@ function App() {
               &nbsp; / &nbsp; {draft?.engine || "LOADING"}
             </small>
             <h1>Evidence review</h1>
-            <p>
-              Check each quote against the transcript before approving your
-              notes.
-            </p>
+            <p>Check the source and choose which quotes to include.</p>
           </div>
-          {approved ? (
-            <button className="primary" onClick={download}>
-              <Download />
-              Export approved notes
-            </button>
-          ) : (
-            <button
-              className="primary"
-              disabled={!n || reviewed < n || busy}
-              onClick={() => open("approve")}
-            >
-              <ShieldCheck />
-              Approve notes · {reviewed}/{n}
-            </button>
-          )}
+          <div className="completion">
+            <div className="row" aria-live="polite">
+              <b>{approved ? "Approved" : "Review progress"}</b>
+              <span>
+                {reviewed} of {n}
+              </span>
+            </div>
+            <progress
+              value={reviewed}
+              max={n || 1}
+              aria-label="Review progress"
+            />
+            {approved ? (
+              <button className="primary" onClick={download}>
+                <Download />
+                Export approved notes
+              </button>
+            ) : (
+              <button
+                className="primary"
+                disabled={!n || reviewed < n || busy}
+                onClick={() => open("approve")}
+              >
+                <ShieldCheck />
+                Approve notes
+              </button>
+            )}
+          </div>
         </div>
         {!modal && warning}
         {!draft && !busy && <button onClick={() => run(demo)}>Retry</button>}
@@ -266,7 +324,18 @@ function App() {
           </p>
         )}
         {draft && (
-          <div className="grid">
+          <div className={"grid " + pane}>
+            <div className="switch">
+              {["source", "score"].map((key, i) => (
+                <button
+                  key={key}
+                  aria-pressed={pane === key}
+                  onClick={() => setPane(key)}
+                >
+                  {i ? "Scorecard" : "Transcript"}
+                </button>
+              ))}
+            </div>
             <section>
               <div className="row panel">
                 <h2>
@@ -289,6 +358,17 @@ function App() {
                 <small>{draft.turns.length} turns</small>
               </div>
               <div className="scroll turns">
+                {query &&
+                  !draft.turns.some((t) =>
+                    (t.speaker + " " + t.text)
+                      .toLowerCase()
+                      .includes(query.toLowerCase()),
+                  ) && (
+                    <p>
+                      No matches.{" "}
+                      <button onClick={() => search("")}>Clear search</button>
+                    </p>
+                  )}
                 {draft.turns
                   .filter((t) =>
                     (t.speaker + " " + t.text)
@@ -306,7 +386,10 @@ function App() {
                       <article
                         key={t.line}
                         id={"line" + t.line}
-                        className={t.speaker === spec.subject ? "guest" : ""}
+                        className={
+                          (t.speaker === spec.subject ? "guest" : "") +
+                          (x ? " selected" : "")
+                        }
                       >
                         <span className="avatar">
                           {t.speaker
@@ -345,23 +428,27 @@ function App() {
                 </span>
               </div>
               <div className="counts">
-                {topics.map((t) => (
-                  <div key={t}>
-                    <b>
-                      {
-                        items.filter(
-                          (x) =>
-                            x.tags.includes(t) &&
-                            !x.reason &&
-                            (approved
-                              ? dec[x.id] === "keep"
-                              : dec[x.id] !== "omit"),
-                        ).length
-                      }
-                    </b>
-                    {t}
-                  </div>
-                ))}
+                {topics.map((t, index) => {
+                  const Icon = icons[index];
+                  const count = items.filter(
+                    (x) =>
+                      !x.reason && x.tags.includes(t) && dec[x.id] !== "omit",
+                  ).length;
+                  return (
+                    <button
+                      key={t}
+                      data-topic={index}
+                      aria-pressed={filter === t}
+                      onClick={() => setFilter(filter === t ? "All" : t)}
+                    >
+                      <span>
+                        <Icon />
+                        {count}
+                      </span>
+                      {t}
+                    </button>
+                  );
+                })}
               </div>
               <div className="tabs">
                 {[
@@ -378,7 +465,17 @@ function App() {
                   </button>
                 ))}
               </div>
-              <div className="scroll cards">
+              {topics.includes(filter) && (
+                <button className="reset" onClick={() => setFilter("All")}>
+                  {filter} · Clear filter <X />
+                </button>
+              )}
+              <div className="scroll cards" key={filter}>
+                {n > 0 &&
+                  topics.includes(filter) &&
+                  !items.some((x) => !x.reason && x.tags.includes(filter)) && (
+                    <p>No evidence in this topic.</p>
+                  )}
                 {!n ? (
                   <p>No findings. Check the speaker or add more context.</p>
                 ) : (
@@ -386,11 +483,16 @@ function App() {
                     .filter(
                       (x) =>
                         filter === "All" ||
-                        (filter === "Flagged" ? x.reason : !dec[x.id]),
+                        (topics.includes(filter)
+                          ? !x.reason && x.tags.includes(filter)
+                          : filter === "Flagged"
+                            ? x.reason
+                            : !dec[x.id]),
                     )
                     .map((x) => (
                       <div
                         key={x.id}
+                        data-topic={x.reason ? -1 : topics.indexOf(x.tags[0])}
                         className={
                           "card " +
                           (x.reason ? "flag " : "") +
@@ -399,7 +501,7 @@ function App() {
                       >
                         <div className="row">
                           <b>
-                            {x.reason && <TriangleAlert />}
+                            {x.reason ? <TriangleAlert /> : <i />}
                             {x.reason ? "Follow up" : x.tags.join(" · ")}
                           </b>
                           <button className="link" onClick={() => jump(x)}>
@@ -425,6 +527,11 @@ function App() {
                                 {k === "keep" ? "Include" : "Exclude"}
                               </button>
                             ),
+                          )}
+                          {dec[x.id] && (
+                            <small>
+                              {dec[x.id] === "keep" ? "Included" : "Excluded"}
+                            </small>
                           )}
                         </div>
                       </div>
@@ -561,25 +668,39 @@ function App() {
             Rules only · {stats.total} scripted transcripts · one target per
             case
           </p>
-          <h1>
-            {stats.correct}/{stats.total} exact labels
-          </h1>
-          <p>
-            {stats.flag_hits} of {stats.flag_total} weak claims flagged.{" "}
-            {stats.flags} total flags. {stats.missed} missed statements.
-          </p>
+          <Metric
+            title="Correct labels"
+            hits={stats.correct}
+            total={stats.total}
+          />
+          <Metric
+            title="Target quotes found"
+            hits={stats.total - stats.missed}
+            total={stats.total}
+          />
+          <Metric
+            title="Weak claims flagged"
+            hits={stats.flag_hits}
+            total={stats.flag_total}
+          />
           {stats.model && (
-            <p>
-              Local Qwen topic agreement · {stats.model.join("/")} retrieved
-              action statements. Experimental suggestions never override the
-              rules.
-            </p>
+            <>
+              <Metric
+                title="Qwen topic agreement"
+                hits={stats.model[0]}
+                total={stats.model[1]}
+              />
+              <p>
+                Qwen was tested on retrieved action statements only. Its
+                suggestions cannot override the rules.
+              </p>
+            </>
           )}
           <h3>Errors to inspect</h3>
           {stats.analysis
             .filter((r) => r.gold !== r.predicted)
             .map((r) => (
-              <p key={r.case}>
+              <p className="errorRow" key={r.case}>
                 Case {r.case} · {r.gold} → {r.predicted}
               </p>
             ))}
