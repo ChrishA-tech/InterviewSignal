@@ -1,0 +1,50 @@
+Delivery|I built a nightly ledger importer.
+Delivery|I deployed the search service to staging.
+Delivery|I wrote a parser for shipping manifests.
+Delivery|I shipped an offline order form.
+Delivery|I rolled out the revised onboarding flow.
+Delivery|I created the refund reconciliation API.
+Delivery|I migrated customer tables to Postgres.
+Delivery|I rewrote the scheduling engine in Rust.
+Delivery|I set up a queue for notifications.
+Delivery|I implemented automatic receipt matching.
+Problem solving|I traced the spike to an expired certificate.
+Problem solving|I compared two threshold settings on a holdout.
+Problem solving|I debugged a deadlock in the worker.
+Problem solving|I diagnosed a memory leak by profiling allocations.
+Problem solving|I tested the retry logic with packet loss.
+Problem solving|I isolated an indexing error in the pipeline.
+Problem solving|I investigated late invoices using audit logs.
+Problem solving|I reproduced the outage in staging.
+Problem solving|I identified duplicate transactions using SQL.
+Problem solving|I fixed pagination in our reports.
+Collaboration|I mentored two junior software engineers.
+Collaboration|I worked with legal on the consent form.
+Collaboration|I presented the analysis to the operations team.
+Collaboration|I partnered with design on a new flow.
+Collaboration|I paired with a colleague on authentication.
+Collaboration|I coordinated the rollout across three teams.
+Collaboration|I coached a new analyst on SQL.
+Collaboration|I ran a workshop for engineers.
+Collaboration|I aligned product and sales on the deadline.
+Collaboration|I collaborated with the warehouse team.
+Impact|I cut processing time by 25%.
+Impact|I saved 30 hours per month.
+Impact|I reduced errors from 9% to 3%.
+Impact|I increased weekly conversions by 12%.
+Impact|I lowered monthly spend by £800.
+Impact|I improved recall to 0.94.
+Impact|I doubled batch processing throughput.
+Impact|I brought wait times down by 40 seconds.
+Impact|I raised accuracy by 8 points.
+Impact|I boosted throughput by 16%.
+Flag|I am an excellent engineer.
+Flag|We built the whole platform together.
+Flag|I would migrate the billing service.
+Flag|I never shipped the new website.
+Flag|I improved the online checkout.
+Flag|I am a world-class expert in AI.
+Flag|I reduced costs for 3 teams.
+Flag|I designed a system in theory only.
+Flag|I think I saved 200 hours.
+Flag|I have outstanding leadership skills.

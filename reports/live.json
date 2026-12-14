@@ -1,0 +1,8 @@
+{
+  "source": "https://raw.githubusercontent.com/thechangelog/transcripts/master/practicalai/practical-ai-200.md",
+  "fetched": "2026-12-14T01:24:15.338356+00:00",
+  "turns": 10,
+  "findings": 4,
+  "flags": 4,
+  "engine": "qwen2.5:1.5b + rules"
+}

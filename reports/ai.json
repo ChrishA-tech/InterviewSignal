@@ -1,0 +1,363 @@
+{
+  "total": 50,
+  "correct": 42,
+  "missed": 5,
+  "flag_hits": 7,
+  "flag_total": 10,
+  "flags": 8,
+  "extra": 0,
+  "analysis": [
+    {
+      "case": 1,
+      "gold": "Delivery",
+      "predicted": "Delivery",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 2,
+      "gold": "Delivery",
+      "predicted": "Delivery",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 3,
+      "gold": "Delivery",
+      "predicted": "Delivery",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 4,
+      "gold": "Delivery",
+      "predicted": "Delivery",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 5,
+      "gold": "Delivery",
+      "predicted": "Delivery",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 6,
+      "gold": "Delivery",
+      "predicted": "Delivery",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 7,
+      "gold": "Delivery",
+      "predicted": "Delivery",
+      "extra": 0,
+      "suggestion": "Other"
+    },
+    {
+      "case": 8,
+      "gold": "Delivery",
+      "predicted": "Missed",
+      "extra": 0,
+      "suggestion": null
+    },
+    {
+      "case": 9,
+      "gold": "Delivery",
+      "predicted": "Missed",
+      "extra": 0,
+      "suggestion": null
+    },
+    {
+      "case": 10,
+      "gold": "Delivery",
+      "predicted": "Delivery",
+      "extra": 0,
+      "suggestion": "Other"
+    },
+    {
+      "case": 11,
+      "gold": "Problem solving",
+      "predicted": "Problem solving",
+      "extra": 0,
+      "suggestion": "Problem solving"
+    },
+    {
+      "case": 12,
+      "gold": "Problem solving",
+      "predicted": "Problem solving",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 13,
+      "gold": "Problem solving",
+      "predicted": "Problem solving",
+      "extra": 0,
+      "suggestion": "Other"
+    },
+    {
+      "case": 14,
+      "gold": "Problem solving",
+      "predicted": "Problem solving",
+      "extra": 0,
+      "suggestion": "Problem solving"
+    },
+    {
+      "case": 15,
+      "gold": "Problem solving",
+      "predicted": "Problem solving",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 16,
+      "gold": "Problem solving",
+      "predicted": "Problem solving",
+      "extra": 0,
+      "suggestion": "Problem solving"
+    },
+    {
+      "case": 17,
+      "gold": "Problem solving",
+      "predicted": "Problem solving",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 18,
+      "gold": "Problem solving",
+      "predicted": "Missed",
+      "extra": 0,
+      "suggestion": null
+    },
+    {
+      "case": 19,
+      "gold": "Problem solving",
+      "predicted": "Problem solving",
+      "extra": 0,
+      "suggestion": "Other"
+    },
+    {
+      "case": 20,
+      "gold": "Problem solving",
+      "predicted": "Problem solving",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 21,
+      "gold": "Collaboration",
+      "predicted": "Collaboration",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 22,
+      "gold": "Collaboration",
+      "predicted": "Collaboration",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 23,
+      "gold": "Collaboration",
+      "predicted": "Collaboration",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 24,
+      "gold": "Collaboration",
+      "predicted": "Collaboration",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 25,
+      "gold": "Collaboration",
+      "predicted": "Collaboration",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 26,
+      "gold": "Collaboration",
+      "predicted": "Collaboration",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 27,
+      "gold": "Collaboration",
+      "predicted": "Collaboration",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 28,
+      "gold": "Collaboration",
+      "predicted": "Missed",
+      "extra": 0,
+      "suggestion": null
+    },
+    {
+      "case": 29,
+      "gold": "Collaboration",
+      "predicted": "Collaboration",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 30,
+      "gold": "Collaboration",
+      "predicted": "Collaboration",
+      "extra": 0,
+      "suggestion": "Collaboration"
+    },
+    {
+      "case": 31,
+      "gold": "Impact",
+      "predicted": "Impact",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 32,
+      "gold": "Impact",
+      "predicted": "Impact",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 33,
+      "gold": "Impact",
+      "predicted": "Impact",
+      "extra": 0,
+      "suggestion": "Problem solving"
+    },
+    {
+      "case": 34,
+      "gold": "Impact",
+      "predicted": "Impact",
+      "extra": 0,
+      "suggestion": "Impact"
+    },
+    {
+      "case": 35,
+      "gold": "Impact",
+      "predicted": "Impact",
+      "extra": 0,
+      "suggestion": "Other"
+    },
+    {
+      "case": 36,
+      "gold": "Impact",
+      "predicted": "Impact",
+      "extra": 0,
+      "suggestion": "Other"
+    },
+    {
+      "case": 37,
+      "gold": "Impact",
+      "predicted": "Impact",
+      "extra": 0,
+      "suggestion": "Other"
+    },
+    {
+      "case": 38,
+      "gold": "Impact",
+      "predicted": "Flag",
+      "extra": 0,
+      "suggestion": "Other"
+    },
+    {
+      "case": 39,
+      "gold": "Impact",
+      "predicted": "Impact",
+      "extra": 0,
+      "suggestion": "Other"
+    },
+    {
+      "case": 40,
+      "gold": "Impact",
+      "predicted": "Impact",
+      "extra": 0,
+      "suggestion": "Other"
+    },
+    {
+      "case": 41,
+      "gold": "Flag",
+      "predicted": "Flag",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 42,
+      "gold": "Flag",
+      "predicted": "Flag",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 43,
+      "gold": "Flag",
+      "predicted": "Missed",
+      "extra": 0,
+      "suggestion": null
+    },
+    {
+      "case": 44,
+      "gold": "Flag",
+      "predicted": "Flag",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 45,
+      "gold": "Flag",
+      "predicted": "Flag",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 46,
+      "gold": "Flag",
+      "predicted": "Flag",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 47,
+      "gold": "Flag",
+      "predicted": "Impact",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 48,
+      "gold": "Flag",
+      "predicted": "Delivery",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 49,
+      "gold": "Flag",
+      "predicted": "Flag",
+      "extra": 0,
+      "suggestion": "Delivery"
+    },
+    {
+      "case": 50,
+      "gold": "Flag",
+      "predicted": "Flag",
+      "extra": 0,
+      "suggestion": "Other"
+    }
+  ],
+  "ai_topic_hits": 11,
+  "ai_topic_total": 36
+}
